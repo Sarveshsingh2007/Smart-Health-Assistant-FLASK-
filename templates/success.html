@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card p-4 shadow text-center">
+
+            <h3 class="fw-bold text-success mb-3">
+                ✅ Success!
+            </h3>
+
+            {% if type == "appointment" %}
+
+                <p class="fs-5 fw-bold">
+                    Appointment #{{ appt_id }} booked for {{ date }}
+                </p>
+
+                <div class="text-start mt-3">
+                    <p><b>Speciality:</b> {{ speciality }}</p>
+                    <p><b>Hospital:</b> {{ hospital }}</p>
+                    <p><b>Excel saved to:</b> {{ excel_path }}</p>
+                    <p><b>Email sent:</b> {{ "Yes" if email_sent else "No" }}</p>
+                </div>
+
+            {% elif type == "billing" %}
+
+                <p class="fs-5 fw-bold">
+                    Bill #{{ bill_id }} saved for {{ name }}
+                </p>
+
+                <div class="text-start mt-3">
+                    <p><b>Amount:</b> ₹{{ total }}</p>
+                    <p><b>PDF saved to:</b> {{ pdf_path }}</p>
+                    <p><b>Email sent:</b> {{ "Yes" if email_sent else "No" }}</p>
+                </div>
+
+            {% endif %}
+
+            <a href="/" class="btn btn-primary mt-4 px-5">
+                Go Back to Home
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

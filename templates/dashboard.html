@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">📊 Admin Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6>Total Patients</h6>
+            <h3 class="text-primary">{{ stats[0] }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6>Appointments</h6>
+            <h3 class="text-warning">{{ stats[1] }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6>Bills</h6>
+            <h3 class="text-danger">{{ stats[2] }}</h3>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 text-center">
+            <h6>Total Revenue</h6>
+            <h3 class="text-success">₹{{ stats[3] }}</h3>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4 mb-4">
+    <h5 class="fw-bold">🩺 Appointments</h5>
+    <table class="table table-striped">
+        <thead>
+            <tr><th>Patient</th><th>Speciality</th><th>Hospital</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a[0] }}</td>
+                <td>{{ a[1] }}</td>
+                <td>{{ a[2] }}</td>
+                <td>{{ a[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card p-4 mb-4">
+    <h5 class="fw-bold">🧾 Bills</h5>
+    <table class="table table-bordered">
+        <thead>
+            <tr><th>ID</th><th>Patient</th><th>Amount</th><th>PDF</th></tr>
+        </thead>
+        <tbody>
+            {% for b in bills %}
+            <tr>
+                <td>#{{ b[0] }}</td>
+                <td>{{ b[1] }}</td>
+                <td>₹{{ b[2] }}</td>
+                <td>
+                    <a href="/download/invoice/{{ b[0] }}"
+                    class="btn btn-sm btn-outline-primary">
+                    Download
+                    </a>
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card p-4">
+    <h5 class="fw-bold">👥 Patients</h5>
+    <table class="table table-hover">
+        <thead>
+            <tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+        </thead>
+        <tbody>
+            {% for p in patients %}
+            <tr>
+                <td>{{ p[1] }}</td>
+                <td>{{ p[2] }}</td>
+                <td>{{ p[3] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,5 @@
+flask
+flask-bootstrap
+python-dotenv
+openpyxl
+reportlab

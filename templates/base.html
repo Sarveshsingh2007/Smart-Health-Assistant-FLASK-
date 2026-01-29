@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Health Assistant</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            background: #f5f7fa;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        footer {
+            padding: 15px;
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+    <a class="navbar-brand fw-bold" href="/">🏥 Smart Health Assistant</a>
+
+    <div class="ms-auto">
+        <a href="/" class="btn btn-light btn-sm me-2">Home</a>
+        <a href="/minor" class="btn btn-light btn-sm me-2">Minor</a>
+        <a href="/major" class="btn btn-light btn-sm me-2">Major</a>
+        <a href="/billing" class="btn btn-light btn-sm me-2">Billing</a>
+        <a href="/dashboard" class="btn btn-light btn-sm">Dashboard</a>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<main class="container mt-5 mb-4">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Smart Health Assistant | Flask Project
+</footer>
+
+</body>
+</html>

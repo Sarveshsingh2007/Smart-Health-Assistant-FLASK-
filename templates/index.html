@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+
+        <div class="card p-5">
+            <h1 class="fw-bold text-primary mb-3">Welcome to Smart Health Assistant</h1>
+            <p class="text-muted mb-4">
+                Your one-stop solution for health guidance, appointment booking, and hospital billing.
+            </p>
+
+            <div class="d-grid gap-3">
+                <a href="/minor" class="btn btn-success btn-lg">
+                    💊 Minor Symptoms & Home Care
+                </a>
+
+                <a href="/major" class="btn btn-warning btn-lg">
+                    🩺 Major Symptoms & Appointment
+                </a>
+
+                <a href="/billing" class="btn btn-danger btn-lg">
+                    🧾 Hospital Billing & Invoice
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

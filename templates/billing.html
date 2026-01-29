@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-9">
+
+        <div class="card p-4 shadow">
+            <h3 class="fw-bold text-danger mb-3">Billing & Summary</h3>
+
+            <form method="POST" id="billForm">
+
+                <!-- Patient Details -->
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label>Patient Name</label>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label>Phone</label>
+                        <input type="text" name="phone" class="form-control" required>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <h5>Select Services / Tests</h5>
+
+                {% set services = {
+                    "Consultation": 500,
+                    "Blood Test": 300,
+                    "X-Ray": 700,
+                    "MRI Scan": 5000,
+                    "ECG": 1200,
+                    "ICU Bed (per day)": 8000
+                } %}
+
+                <div class="row mb-3">
+                    {% for s, p in services.items() %}
+                    <div class="col-md-4">
+                        <!-- ✅ FIX: name attribute added -->
+                        <input type="checkbox"
+                               class="service"
+                               name="item_{{ s }}"
+                               value="{{ p }}">
+                        {{ s }} (₹{{ p }})
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Symptom -->
+                <div class="mb-3">
+                    <label>Select Major Symptom</label>
+                    <select name="symptom" id="symptomSelect" class="form-select">
+                        <option value="">-- Select --</option>
+                        {% for s in symptoms.keys() %}
+                            <option value="{{ s }}">{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Auto Medicines -->
+                <div class="mb-3">
+                    <label class="fw-bold">Medicines for this symptom:</label>
+                    <div id="symptomMedicines" class="ps-2"></div>
+                </div>
+
+                <!-- Custom Medicine -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label>Medicine Name</label>
+                        <input type="text" id="medName" class="form-control">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label>Medicine Price (₹)</label>
+                        <input type="number" id="medPrice" class="form-control">
+                    </div>
+                </div>
+
+                <button type="button" id="addMedicineBtn"
+                        class="btn btn-secondary mb-3">
+                    Add Medicine
+                </button>
+
+                <div id="medicineList"></div>
+
+                <!-- Total -->
+                <div class="mb-3">
+                    <label class="fw-bold">Total Amount (₹)</label>
+                    <input type="text" id="totalAmount"
+                           class="form-control" readonly value="0">
+                </div>
+
+                <button class="btn btn-danger w-100 fw-bold">
+                    Create Bill & Email Summary (with PDF)
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const symptomData = {{ symptoms | tojson }};
+    const symptomSelect = document.getElementById("symptomSelect");
+    const medBox = document.getElementById("symptomMedicines");
+    const totalInput = document.getElementById("totalAmount");
+    const form = document.getElementById("billForm");
+
+    function recalcTotal() {
+        let total = 0;
+
+        document.querySelectorAll(".service:checked").forEach(cb => {
+            total += parseFloat(cb.value);
+        });
+
+        document.querySelectorAll(".med-check:checked").forEach(cb => {
+            total += parseFloat(cb.dataset.price);
+        });
+
+        document.querySelectorAll(".custom-med").forEach(m => {
+            total += parseFloat(m.dataset.price);
+        });
+
+        totalInput.value = total.toFixed(2);
+    }
+
+    document.querySelectorAll(".service").forEach(cb => {
+        cb.addEventListener("change", recalcTotal);
+    });
+
+    symptomSelect.addEventListener("change", function () {
+        medBox.innerHTML = "";
+        recalcTotal();
+
+        const symptom = this.value;
+        if (!symptom || !symptomData[symptom]) return;
+
+        const medicines = symptomData[symptom]["medicines"];
+
+        Object.entries(medicines).forEach(([name, price]) => {
+
+            const div = document.createElement("div");
+            div.innerHTML = `
+                <input type="checkbox"
+                       class="med-check"
+                       data-price="${price}">
+                ${name} (₹${price})
+            `;
+
+            const checkbox = div.querySelector("input");
+            const hiddenId = "hidden_" + name.replace(/\s+/g, "_");
+
+            checkbox.addEventListener("change", function () {
+
+                if (this.checked) {
+                    const hidden = document.createElement("input");
+                    hidden.type = "hidden";
+                    hidden.name = "item_" + name;
+                    hidden.value = price;
+                    hidden.id = hiddenId;
+                    form.appendChild(hidden);
+                } else {
+                    const hidden = document.getElementById(hiddenId);
+                    if (hidden) hidden.remove();
+                }
+
+                recalcTotal();
+            });
+
+            medBox.appendChild(div);
+        });
+    });
+
+    document.getElementById("addMedicineBtn").addEventListener("click", function () {
+        const name = medName.value;
+        const price = medPrice.value;
+        if (!name || !price) return;
+
+        const div = document.createElement("div");
+        div.className = "custom-med";
+        div.dataset.price = price;
+        div.innerHTML = `✔ ${name} (₹${price})`;
+        document.getElementById("medicineList").appendChild(div);
+
+        const hidden = document.createElement("input");
+        hidden.type = "hidden";
+        hidden.name = "item_" + name;
+        hidden.value = price;
+        form.appendChild(hidden);
+
+        medName.value = "";
+        medPrice.value = "";
+        recalcTotal();
+    });
+
+});
+</script>
+
+{% endblock %}

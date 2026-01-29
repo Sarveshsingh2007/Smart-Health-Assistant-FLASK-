@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+invoices/
+smart_health.db
+lock.env
+tempCodeRunnerFile.py

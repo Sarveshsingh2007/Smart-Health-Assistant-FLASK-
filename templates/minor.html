@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <div class="card p-4 shadow">
+            <h3 class="text-success fw-bold mb-3">
+                Minor Symptoms
+            </h3>
+
+            <!-- FORM -->
+            <form method="POST">
+                <label class="form-label">Select Symptom</label>
+
+                <select name="symptom" class="form-select mb-3" required>
+                    <option value="">-- Select Symptom --</option>
+
+                    {% for symptom in symptoms.keys() %}
+                        <option value="{{ symptom }}"
+                            {% if selected == symptom %}selected{% endif %}>
+                            {{ symptom }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="btn btn-success w-100">
+                    Get Advice
+                </button>
+            </form>
+
+            <!-- ADVICE -->
+            {% if advice %}
+            <hr>
+
+            <h5 class="text-primary">OTC Medicines</h5>
+            <ul>
+                {% for med in advice.otc %}
+                    <li>{{ med }}</li>
+                {% endfor %}
+            </ul>
+
+            <h5 class="text-primary">Food & Home Care</h5>
+            <ul>
+                {% for f in advice.food %}
+                    <li>{{ f }}</li>
+                {% endfor %}
+            </ul>
+
+            <h5 class="text-danger">Cautions</h5>
+            <ul>
+                {% for c in advice.cautions %}
+                    <li>{{ c }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}
